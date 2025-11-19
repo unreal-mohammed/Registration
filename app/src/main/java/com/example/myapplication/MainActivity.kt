@@ -92,9 +92,11 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val auth = FirebaseAuth.getInstance()
-                    var isLoggedIn by remember { mutableStateOf(auth.currentUser != null) }
+                    var isLoggedIn by remember { mutableStateOf(auth.currentUser != null)   // Initialize with current auth state
+                    }
 
-                    DisposableEffect(auth) {
+                    DisposableEffect(auth) // Observe auth state
+                    {
                         val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
                             isLoggedIn = firebaseAuth.currentUser != null
                         }
